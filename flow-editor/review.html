@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SkyAO · 云流程管理</title>
+  <link rel="stylesheet" href="../parameter-editor/parameters.css">
+  <link rel="stylesheet" href="./managed.css">
+  <script type="module" src="./review.js"></script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="../parameter-editor/">SkyAO <small>生信工作台</small></a>
+    <nav aria-label="工作区"><a href="../parameter-editor/">参数编辑器</a><a href="../node-editor/">节点编辑器</a><a href="./" aria-current="page">云流程管理</a><a href="../script-editor/">脚本管理</a></nav>
+  </header>
+  <main class="shell v2-shell">
+    <div class="page-head"><h1 id="page-title">流程审核与版本管理</h1></div>
+    <p class="hint">只读演示 · 使用冻结的示例定义</p><div class="workspace-grid">
+      <aside class="panel library" aria-label="云流程库">
+        <div class="library-heading"><span class="icon-box" data-icon="library"></span><h2 id="list-title">发布记录示例</h2><span class="count" id="total">0</span></div>
+        <button class="btn new-button" id="new" disabled>＋ 新增流程</button>
+        <div class="filters"><label class="search"><span data-icon="search"></span><input type="search" id="search" aria-label="名称搜索" placeholder="名称搜索"></label>
+          <select id="review-filter" aria-label="审核状态" hidden><option value="">全部审核记录</option><option value="pending" selected>待审核</option><option value="published">已发布</option><option value="retired">已废弃</option></select></div>
+        <div id="card-list"></div>
+        <a class="btn" href="?review=1" id="review-link" hidden>管理员审核中心</a>
+      </aside>
+      <section class="panel v2-workbench" aria-label="云流程工作区">
+        <p id="issue" class="v2-feedback" role="alert" hidden></p>
+        <p id="notice" class="hint" role="status" hidden></p>
+        <div id="content"><p class="empty">正在载入云流程。</p></div>
+      </section>
+    </div>
+  </main>
+  <dialog id="flow-dialog"><form method="dialog">
+    <h2 id="dialog-title"></h2><div id="dialog-input"></div>
+    <div class="dialog-actions"><button value="cancel" class="btn" formnovalidate>取消</button><button value="ok" class="btn primary">确定</button></div>
+  </form></dialog>
+</body>
+</html>

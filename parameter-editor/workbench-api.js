@@ -30,6 +30,15 @@ async function read() {
   return saved === null ? structuredClone(await (defaults ??= seed())) : JSON.parse(saved);
 }
 
+async function reviewWorkspace() {
+  const data = await (defaults ??= seed());
+  const flow = Object.values(data.flows)[0];
+  const snapshot = {schema_version: 1, flow, nodes: data.nodes, parameters: data.parameters, scripts: data.scripts};
+  const common = {flow_id: flow.id, name: flow.name, snapshot, submitted_name: "示例生信工程师",
+    submitted_at: "2026-12-09T08:00:00Z", draft_revision: 1, products: 1, active_projects: 1, closed_projects: 0, node_count: 3};
+  return {...data, releases: [{...common, id: "review-example", status: "pending", name: flow.name + " · 待审核"},
+    {...common, id: "demo-release", status: "published", version: 1, reviewed_name: "示例管理员", reviewed_at: "2026-12-10T08:00:00Z"}]};
+}
 function scriptsOf(node) {
   return node.results.flatMap(result => result.script_refs ?? []).concat(node.reanalysis.handler_ref || []);
 }
@@ -48,6 +57,11 @@ export async function request(path, {method = "GET", data, absolute = false} = {
   const [, resource, kind, rawId, action] = url.pathname.split("/");
   const id = rawId && decodeURIComponent(rawId);
   if (method === "GET") {
+    if (location.pathname.endsWith("/review.html")) {
+      const db = await reviewWorkspace();
+      if (resource === "workspace") return db;
+      if (resource === "releases") return db.releases.find(row => row.id === kind);
+    }
     const db = await read();
     if (resource === "workspace") return db;
     if (resource === "definitions" && kinds.includes(kind)) {
