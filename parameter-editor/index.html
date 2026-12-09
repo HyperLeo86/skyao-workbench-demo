@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SkyAO · 参数编辑器</title>
+  <link rel="stylesheet" href="./parameters.css">
+  <script type="module" src="./parameters.js"></script>
+</head>
+<body class="parameter-page">
+  <header class="top">
+    <a class="brand" href="../">
+      <span class="brand-mark" data-icon="layers"></span><span>SkyAO<small>生信工作台</small></span>
+    </a>
+    <nav aria-label="工作区"><a href="../parameter-editor/" aria-current="page">参数管理</a><a href="../node-editor/">节点管理</a><a href="../flow-editor/">云流程管理</a><a href="../script-editor/">脚本管理</a></nav><span class="top-note">公开演示 · 本浏览器保存</span>
+  </header>
+  <main class="shell v2-shell">
+    <div class="page-head"><h1>参数编辑器</h1></div>
+    <div class="workspace-grid">
+      <aside class="panel library" aria-labelledby="library-heading">
+        <div class="library-heading">
+          <span class="icon-box" data-icon="library"></span>
+          <h2 id="library-heading">参数库</h2><span id="library-count" class="count"></span>
+        </div>
+        <button type="button" class="btn new-button" id="new-card" disabled><span data-icon="plus"></span> 新增参数</button>
+        <div class="filters">
+          <label class="search"><span data-icon="search"></span><input id="search" type="search" aria-label="搜索参数名称" placeholder="搜索参数名称"></label>
+          <select id="type-filter" aria-label="筛选类型"></select>
+        </div>
+        <div id="card-list" aria-label="参数卡片"></div>
+      </aside>
+      <section class="panel v2-workbench" aria-label="参数编辑工作区">
+        <div id="load-error" class="load-error" role="alert" hidden></div>
+        <p id="empty-editor" class="empty v2-empty">从参数库选择或新增参数。</p>
+        <div id="detail" hidden>
+          <header class="v2-heading">
+            <div id="type-control"></div>
+            <h2 id="name-container"></h2>
+          </header>
+          <section class="v2-preview" aria-labelledby="preview-heading">
+            <h3 id="preview-heading">效果预览</h3>
+            <div id="form-preview"></div>
+            <p id="preview-issue" class="v2-feedback" aria-live="polite" hidden></p>
+          </section>
+          <div id="impact" class="v2-impact" hidden></div>
+          <div id="definition" class="v2-definition"></div>
+          <div class="v2-description">
+            <label class="field"><span>参数说明 <small>选填</small></span>
+              <textarea id="description" rows="2" data-bind="description" placeholder="填写用途、单位或注意事项"></textarea>
+            </label>
+          </div>
+          <footer class="v2-actions">
+            <div id="record-actions"></div>
+            <div class="v2-save">
+              <p id="save-issue" class="v2-feedback" role="alert" hidden></p>
+              <button type="button" class="btn primary" id="save-card">保存参数</button>
+            </div>
+          </footer>
+        </div>
+      </section>
+    </div>
+  </main>
+  <div id="toast" class="toast" role="status" hidden></div>
+</body>
+</html>

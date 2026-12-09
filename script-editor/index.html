@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SkyAO · 脚本管理</title>
+  <link rel="stylesheet" href="../parameter-editor/parameters.css">
+  <style>
+    .script-sections { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(245px, 100%), 1fr)); gap: 14px; margin-top: 15px; }
+    .script-section { padding: 15px; }
+    .script-section h2 { font-size: 15px; }
+    .script-section ul { margin: 8px 0 0; padding-inline-start: 20px; }
+    .script-section li + li { margin-top: 5px; }
+  </style>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="../">SkyAO <small>生信工作台</small></a>
+    <nav aria-label="工作区"><a href="../parameter-editor/">参数管理</a><a href="../node-editor/">节点管理</a><a href="../flow-editor/">云流程管理</a><a href="../script-editor/" aria-current="page">脚本管理</a></nav><span class="top-note">公开演示 · 本浏览器保存</span></header>
+  <main class="shell v2-shell">
+    <div class="page-head"><h1>脚本管理</h1></div>
+    <p>节点可引用以下预设脚本。脚本上传与执行尚未接通。</p>
+    <div class="script-sections">
+      <section class="panel script-section"><h2>绘图脚本</h2><ul id="drawing"></ul></section>
+      <section class="panel script-section"><h2>分析脚本</h2><ul id="analysis"></ul></section>
+    </div>
+  </main>
+  <script type="module">
+    import {drawingScripts, analysisScripts} from "../node-editor/node-model.js";
+    import {esc} from "../parameter-editor/workbench-ui.js";
+    import {formal} from "../parameter-editor/workbench-api.js";
+    if (formal) {
+      const {mountScripts} = await import("./managed.js");
+      await mountScripts();
+    } else {
+      document.getElementById("drawing").innerHTML = drawingScripts.map(([, label]) => '<li>' + esc(label) + '</li>').join("");
+      document.getElementById("analysis").innerHTML = analysisScripts.map(([, label]) => '<li>' + esc(label) + '</li>').join("");
+    }
+  </script>
+</body>
+</html>
